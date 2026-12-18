@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the inner workings of a language model, from tokenization to FlashAttention, with illustrated walkthroughs and interactive math.">
+  <title>Transformer Lab</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="lessons.js" defer></script>
+  <script src="figures.js" defer></script>
+  <script src="experiments.js" defer></script>
+  <script src="workings.js" defer></script>
+  <script src="plain.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-area">
+      <button id="menu" class="icon-btn mobile" aria-label="Open chapter menu" aria-controls="sidebar" aria-expanded="false" data-icon="menu"></button>
+      <button class="brand" data-chapter="0"><img src="mark.svg" alt="" width="42" height="39"><span>Transformer <i>Lab</i></span></button>
+      <button class="icon-btn desktop" id="collapse" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="sidebar" data-icon="panel"></button>
+    </div>
+    <div class="utilities">
+      <button data-modal="glossary" aria-label="Glossary" data-icon="book"><span>Glossary</span></button>
+      <button data-modal="bookmarks" aria-label="Bookmarks" data-icon="bookmark"><span>Bookmarks</span></button>
+      <span class="divider"></span>
+      <button class="icon-btn" id="theme" aria-label="Switch to dark mode" data-icon="moon"></button>
+    </div>
+  </header>
+  <div id="scrim" hidden></div>
+  <aside id="sidebar" aria-label="Course navigation">
+    <nav aria-label="Chapters">
+      <h2>Contents</h2>
+      <div id="chapters"></div>
+    </nav>
+    <div class="side-bottom">
+      <div class="course-progress">
+        <button data-modal="review">Your progress <strong id="percentage">0%</strong></button>
+        <progress id="progress" value="0" max="10" aria-label="Chapters completed"></progress>
+      </div>
+      <button data-icon="keyboard" data-modal="keys">Keyboard shortcuts <kbd>?</kbd></button>
+    </div>
+  </aside>
+  <main id="main">
+    <div class="page">
+      <div class="reading-mode" role="group" aria-label="Choose the explanation">
+        <button id="plain-mode" aria-pressed="true">Plain English</button>
+        <button id="math-mode" aria-pressed="false">With the math</button>
+      </div>
+      <div id="intro"></div>
+      <div id="stage-home">
+        <section id="stage" aria-label="Interactive walkthrough">
+          <div class="stage-head">
+            <div class="figure-heading"><span id="figure-no"></span><h2 id="figure-title"></h2></div>
+            <div class="stage-tools">
+              <button id="restart" class="icon-btn" aria-label="Restart walkthrough" data-icon="restart"></button>
+              <button id="expand" class="icon-btn" aria-label="Expand walkthrough" data-icon="expand"></button>
+            </div>
+          </div>
+          <div id="illustration"></div>
+          <p id="narration" aria-live="polite" aria-atomic="true"></p>
+          <div class="transport">
+            <div class="play-group">
+              <button id="play" class="play" data-icon="play" aria-label="Play walkthrough"></button>
+              <span id="step-name"></span><div id="steps"></div>
+            </div>
+            <div class="next-group">
+              <button id="prev" aria-label="Previous step" data-icon="left" class="button outline"></button>
+              <button id="next" class="button primary"></button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <article id="content"></article>
+      <section id="quiz" aria-label="Knowledge check"></section>
+      <button class="other-mode" id="other-mode"></button>
+      <div id="further"></div>
+      <footer id="lesson-nav"></footer>
+    </div>
+  </main>
+  <dialog id="overlay" aria-labelledby="dialog-title"></dialog>
+  <dialog id="theater" aria-label="Expanded interactive walkthrough"></dialog>
+  <noscript>Enable JavaScript to use the illustrated examples and knowledge checks.</noscript>
+</body>
+</html>

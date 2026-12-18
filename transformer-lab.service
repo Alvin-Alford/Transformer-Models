@@ -1,0 +1,18 @@
+[Unit]
+Description=Transformer Lab static website on port 8001
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/srv/transformer-lab
+ExecStart=/usr/bin/busybox httpd -f -p 0.0.0.0:8001 -h /srv/transformer-lab
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectHome=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target
